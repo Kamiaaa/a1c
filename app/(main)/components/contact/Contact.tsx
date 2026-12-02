@@ -51,7 +51,7 @@ const Contact = () => {
     {
       icon: FaMapMarkerAlt,
       title: 'Visit Us',
-      details: 'Uttara, Dhaka-1230',
+      details: 'House-52, Sector 9, Road-05, Uttara Dhaka-1230, Bangladesh',
       description: 'Bangladesh',
     },
     {

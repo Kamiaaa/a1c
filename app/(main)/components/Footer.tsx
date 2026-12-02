@@ -67,9 +67,9 @@ const Footer = () => {
 
   // ISP Contact Details
   const contactInfo = [
-    { icon: <Phone className="w-5 h-5" />, label: 'Helpdesk Hotline', value: '+880 9612-000111, +880 1711-111222', link: 'tel:+8809612000111' },
-    { icon: <Mail className="w-5 h-5" />, label: 'Support Email', value: 'support@a1communication.net', link: 'mailto:support@a1communication.net' },
-    { icon: <MapPin className="w-5 h-5" />, label: 'Head Office', value: 'Level 5, A1 Tower, Main Road, Block B, Dhaka, Bangladesh.', link: null },
+    { icon: <Phone className="w-5 h-5" />, label: 'Helpdesk Hotline', value: '+8801824382951-52, +09644219999', link: 'tel:+8801824382951' },
+    { icon: <Mail className="w-5 h-5" />, label: 'Support Email', value: 'a1communicationbdisp@.gmail.com', link: 'mailto:a1communicationbdisp@.gmail.com' },
+    { icon: <MapPin className="w-5 h-5" />, label: 'Head Office', value: 'House-52, Sector 9, Road-05, Uttara Dhaka-1230, Bangladesh.', link: null },
     { icon: <Clock className="w-5 h-5" />, label: 'Support Hours', value: '24/7 Technical Assistance & Customer Care', link: null },
   ];
 
