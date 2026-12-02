@@ -74,7 +74,7 @@ const Footer = () => {
   ];
 
   const socialLinks = [
-    { name: 'Facebook', icon: <FacebookIcon />, href: 'https://facebook.com', color: 'hover:bg-[#1877f2]' },
+    { name: 'Facebook', icon: <FacebookIcon />, href: 'https://www.facebook.com/A1Communication.ISP.bd', color: 'hover:bg-[#1877f2]' },
     { name: 'Twitter', icon: <TwitterIcon />, href: 'https://twitter.com', color: 'hover:bg-[#1da1f2]' },
     { name: 'YouTube', icon: <YouTubeIcon />, href: 'https://youtube.com', color: 'hover:bg-[#ff0000]' },
   ];
