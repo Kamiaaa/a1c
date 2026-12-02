@@ -173,7 +173,7 @@ export default function CeoMessage({
           </p>
 
           <div className={styles.ceoSignoff}>
-            <h3 className={styles.ceoName}>Md. Rahim Uddin</h3>
+            <h3 className={styles.ceoName}>Arif Hassan Sujan</h3>
             <p className={styles.ceoTitle}>Founder & CEO, A1 Communication</p>
           </div>
 
