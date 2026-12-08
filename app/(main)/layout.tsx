@@ -2,6 +2,7 @@ import Footer from "./components/Footer";
 import Navbar from "./components/navbar/Navbar";
 import NavSticky from "./components/NavSticky";
 import CircularScrollToTop from "./components/ScrollToTop";
+import WhatsAppWidget from "./components/WhatsAppWidget";
 
 export default function MainLayout({
     children,
@@ -14,8 +15,9 @@ export default function MainLayout({
                 <Navbar />
                 {children}
                 <Footer />
-                <NavSticky/>
-                <CircularScrollToTop/>
+                <NavSticky />
+                <WhatsAppWidget />
+                <CircularScrollToTop />
             </main>
         </>
     );
