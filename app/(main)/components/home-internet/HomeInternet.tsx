@@ -174,7 +174,7 @@ export default function HomeInternet({
   return (
     <div className={`${outfit.className} min-h-screen bg-white`}>
       <HeroSection
-        title="Home Internet Packages"
+        title="A1C Pricing"
         description="Choose high-speed optical fiber plans designed for fast browsing, seamless streaming, and gaming."
         heroImage={heroImage}
       />
