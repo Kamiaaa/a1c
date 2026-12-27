@@ -46,7 +46,7 @@ const Contact = () => {
       icon: FaPhone,
       title: 'Call Us',
       details: '+8809644219999 (NOC), +8801824382951 (WhatsApp)',
-      description: 'Saturday - Friday 10:00 AM - 6:00 PM BST',
+      description: 'Saturday - Friday 10:00 AM - 7:00 PM BST',
     },
     {
       icon: FaMapMarkerAlt,
@@ -58,7 +58,7 @@ const Contact = () => {
       icon: FaClock,
       title: 'Office Hours',
       details: 'Saturday - Friday',
-      description: '10:00 AM - 6:00 PM BST',
+      description: '10:00 AM - 7:00 PM BST',
     }
   ];
 
