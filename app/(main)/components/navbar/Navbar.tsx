@@ -43,6 +43,7 @@ const iconClass = 'h-[18px] w-[18px]';
 const NAV_LINKS: NavLink[] = [
   { name: 'Home', href: '/' },
   { name: 'Pricing', href: '/home-internet' },
+  { name: 'Offers', href: '/offers' },
   // {
   //   name: 'Support & Billing',
   //   footer: { label: 'Contact the help desk', href: '/support' },
