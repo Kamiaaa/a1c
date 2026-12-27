@@ -132,7 +132,7 @@ export default function OffersSection({
               src={cloudinaryOptimized(content.image)}
               alt={content.imageAlt}
               fill
-              sizes="(min-width: 56rem) 22rem, 80vw"
+              sizes="(min-width: 60rem) 22rem, 80vw"
               className={styles.cover}
               priority
             />
