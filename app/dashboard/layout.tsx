@@ -88,6 +88,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         label: 'Website',
         items: [
           { name: 'Carousel', href: '/dashboard/carousel' },
+          { name: 'Offers', href: '/dashboard/offers' },
           { name: 'Manage Plans', href: '/dashboard/plans' },
           { name: 'Customer Orders', href: '/dashboard/orders' },
         ],

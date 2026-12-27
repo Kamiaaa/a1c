@@ -1,9 +1,11 @@
 // OffersSection.tsx
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { Gift, Headphones, ShieldCheck, Zap } from "lucide-react";
+import { cloudinaryOptimized } from "@/lib/cloudinaryUrl";
+import { DEFAULT_OFFER_PAGE, type OfferDTO, type OfferIcon, type OfferPageContent } from "@/lib/offerContent";
 import styles from "./OffersSection.module.css";
-
-type Feature = { title: string; description: string; icon: ReactNode };
 
 const iconProps = {
   viewBox: "0 0 48 48",
@@ -34,26 +36,20 @@ const RouterIcon = (
   </svg>
 );
 
-const OFFER_FEATURES: Feature[] = [
-  {
-    title: "Zero Installation Fee",
-    description:
-      "Sign up for qualifying monthly or annual fiber plans and get complimentary setup across covered zones in Dhaka.",
-    icon: RouterIcon,
-  },
-  {
-    title: "BDIX & Low Latency",
-    description:
-      "Direct local peering for smooth 4K streaming, competitive gaming, and fast cloud backups without peak-hour congestion.",
-    icon: GlobeIcon,
-  },
-];
+const FEATURE_ICONS: Record<OfferIcon, ReactNode> = {
+  router: RouterIcon,
+  globe: GlobeIcon,
+  bolt: <Zap size={28} aria-hidden="true" />,
+  gift: <Gift size={28} aria-hidden="true" />,
+  support: <Headphones size={28} aria-hidden="true" />,
+  shield: <ShieldCheck size={28} aria-hidden="true" />,
+};
 
-function HeroSection({ title, description }: { title: string; description: string }) {
+function HeroSection({ title, description, image }: { title: string; description: string; image: string }) {
   return (
     <div className={styles.hero}>
       <Image
-        src="/img/bg-hero.jpg"
+        src={cloudinaryOptimized(image, 1920)}
         alt="Special broadband offers background"
         fill
         className={styles.cover}
@@ -69,21 +65,63 @@ function HeroSection({ title, description }: { title: string; description: strin
   );
 }
 
+function OfferCard({ offer }: { offer: OfferDTO }) {
+  return (
+    <article className={`${styles.offerCard} ${offer.isFeatured ? styles.offerFeatured : ""}`}>
+      <div className={styles.offerTop}>
+        {offer.badge && <span className={styles.offerBadge}>{offer.badge}</span>}
+        <h3 className={styles.offerName}>{offer.name}</h3>
+        {offer.speed && <p className={styles.offerSpeed}>{offer.speed}</p>}
+      </div>
+
+      {offer.price !== null && (
+        <div className={styles.priceRow}>
+          <span className={styles.price}>৳{offer.price.toLocaleString("en-US")}</span>
+          {offer.billingNote && <span className={styles.billingNote}>{offer.billingNote}</span>}
+        </div>
+      )}
+
+      {offer.description && <p className={styles.offerDescription}>{offer.description}</p>}
+
+      <ul className={styles.offerHighlights}>
+        {offer.highlights.map((h, i) => (
+          <li key={i} className={styles.offerHighlightItem}>
+            <span className={styles.checkDot} aria-hidden="true" />
+            {h}
+          </li>
+        ))}
+      </ul>
+
+      <Link href={offer.ctaHref} className={styles.offerCta}>
+        {offer.ctaLabel}
+      </Link>
+    </article>
+  );
+}
+
 export default function OffersSection({
-  features = OFFER_FEATURES,
-  mainImage = "/img/about-long.png",
-  mainImageAlt = "Woman using a laptop and VR headset in a modern pod chair",
+  content = DEFAULT_OFFER_PAGE,
+  offers = [],
 }: {
-  features?: Feature[];
-  mainImage?: string;
-  mainImageAlt?: string;
+  content?: OfferPageContent;
+  offers?: OfferDTO[];
 }) {
   return (
     <section className={styles.section}>
-      <HeroSection
-        title="Offers & Deals"
-        description="Save more on BTRC-licensed fiber broadband across Dhaka with seasonal discounts, free installation, and annual bundle perks."
-      />
+      <HeroSection title={content.heroTitle} description={content.heroDescription} image={content.heroImage} />
+
+      {offers.length > 0 && (
+        <div className={styles.offersWrapper}>
+          <div className={styles.offersHeader}>
+            <h2 className={styles.sectionHeading}>{content.cardsHeading}</h2>
+          </div>
+          <div className={styles.offersGrid}>
+            {offers.map((o) => (
+              <OfferCard key={o.id} offer={o} />
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className={styles.container}>
         <div className={styles.media}>
@@ -91,8 +129,8 @@ export default function OffersSection({
 
           <div className={styles.main}>
             <Image
-              src={mainImage}
-              alt={mainImageAlt}
+              src={cloudinaryOptimized(content.image)}
+              alt={content.imageAlt}
               fill
               sizes="(min-width: 56rem) 22rem, 80vw"
               className={styles.cover}
@@ -104,13 +142,13 @@ export default function OffersSection({
         <div className={styles.content}>
           <p className={styles.eyebrow}>
             <span aria-hidden="true" className={styles.badge} />
-            Why Switch With A1C
+            {content.eyebrow}
           </p>
 
           <h2 className={styles.title}>
-            More Speed,{" "}
+            {content.titleStart}{" "}
             <span className={styles.accent}>
-              Zero
+              {content.titleAccent}
               <svg
                 viewBox="0 0 200 8"
                 preserveAspectRatio="none"
@@ -123,17 +161,15 @@ export default function OffersSection({
                 />
               </svg>
             </span>{" "}
-            Hidden Surprises
+            {content.titleEnd}
           </h2>
 
-          <p className={styles.lead}>
-            Every promotional package runs on our BTRC-approved fiber backbone with transparent billing and direct BDIX peering. Terms, ONU/router eligibility, and area coverage may vary by building.
-          </p>
+          <p className={styles.lead}>{content.lead}</p>
 
           <ul className={styles.features}>
-            {features.map((f) => (
-              <li key={f.title} className={styles.feature}>
-                <span className={styles.featureIcon}>{f.icon}</span>
+            {content.features.map((f, i) => (
+              <li key={i} className={styles.feature}>
+                <span className={styles.featureIcon}>{FEATURE_ICONS[f.icon] ?? RouterIcon}</span>
                 <div>
                   <h3 className={styles.featureTitle}>{f.title}</h3>
                   <p className={styles.featureText}>{f.description}</p>
