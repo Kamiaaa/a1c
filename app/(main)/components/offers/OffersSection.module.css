@@ -252,11 +252,19 @@
   position: relative;
   width: 100%;
   max-width: 27rem;
-  aspect-ratio: 420 / 460;
+  aspect-ratio: 1 / 1;
   margin-inline: auto;
 }
 
 .cover {
+  object-fit: cover;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -275,8 +283,8 @@
   position: absolute;
   top: 4%;
   left: 4%;
-  width: 75%;
-  height: 76%;
+  width: 92%;
+  aspect-ratio: 1 / 1; /* 1080 x 1080 */
   overflow: hidden;
   border-radius: 1.5rem;
   box-shadow: 0 20px 40px -15px rgba(30, 61, 31, 0.2);

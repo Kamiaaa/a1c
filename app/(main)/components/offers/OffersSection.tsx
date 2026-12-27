@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Gift, Headphones, ShieldCheck, Zap } from "lucide-react";
 import { cloudinaryOptimized } from "@/lib/cloudinaryUrl";
+import { isVideoUrl, videoSources } from "@/lib/media";
 import { DEFAULT_OFFER_PAGE, type OfferDTO, type OfferIcon, type OfferPageContent } from "@/lib/offerContent";
 import styles from "./OffersSection.module.css";
 
@@ -45,16 +46,21 @@ const FEATURE_ICONS: Record<OfferIcon, ReactNode> = {
   shield: <ShieldCheck size={28} aria-hidden="true" />,
 };
 
+/** Fills its parent with either an image or a silent looping video. */
+function Media({ url, alt, width, sizes }: { url: string; alt: string; width: number; sizes?: string }) {
+  if (isVideoUrl(url)) {
+    const { src, poster } = videoSources(url, width);
+    return (
+      <video key={src} src={src} poster={poster} aria-label={alt} autoPlay muted loop playsInline className={styles.video} />
+    );
+  }
+  return <Image src={cloudinaryOptimized(url, width)} alt={alt} fill sizes={sizes} className={styles.cover} priority />;
+}
+
 function HeroSection({ title, description, image }: { title: string; description: string; image: string }) {
   return (
     <div className={styles.hero}>
-      <Image
-        src={cloudinaryOptimized(image, 1920)}
-        alt="Special broadband offers background"
-        fill
-        className={styles.cover}
-        priority
-      />
+      <Media url={image} alt="Special broadband offers background" width={1920} />
       <div className={styles.heroOverlay} />
 
       <div className={styles.heroContent}>
@@ -128,14 +134,7 @@ export default function OffersSection({
           <div className={styles.accentBox} />
 
           <div className={styles.main}>
-            <Image
-              src={cloudinaryOptimized(content.image)}
-              alt={content.imageAlt}
-              fill
-              sizes="(min-width: 56rem) 22rem, 80vw"
-              className={styles.cover}
-              priority
-            />
+            <Media url={content.image} alt={content.imageAlt} width={1080} sizes="(min-width: 56rem) 26rem, 92vw" />
           </div>
         </div>
 
