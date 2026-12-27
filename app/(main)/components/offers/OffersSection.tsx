@@ -3,20 +3,6 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import styles from "./OffersSection.module.css";
 
-export type OfferPlan = {
-  id: string;
-  badge?: string;
-  name: string;
-  speed: string;
-  price: string;
-  billingNote: string;
-  description: string;
-  highlights: string[];
-  ctaLabel: string;
-  ctaHref: string;
-  featured?: boolean;
-};
-
 type Feature = { title: string; description: string; icon: ReactNode };
 
 const iconProps = {
@@ -63,64 +49,6 @@ const OFFER_FEATURES: Feature[] = [
   },
 ];
 
-const OFFERS: OfferPlan[] = [
-  {
-    id: "starter-fiber",
-    badge: "New Connection",
-    name: "Home Starter Fiber",
-    speed: "40 Mbps",
-    price: "৳800",
-    billingNote: "/ month",
-    description: "Ideal for everyday browsing, remote classes, and HD streaming for small households.",
-    highlights: [
-      "Free standard fiber installation",
-      "Unmetered BDIX & local FTP access",
-      "24/7 Dhaka NOC support",
-    ],
-    ctaLabel: "Claim Offer",
-    ctaHref: "#contact",
-  },
-  {
-    id: "gamer-pro",
-    badge: "Most Popular",
-    name: "Stream & Game Pro",
-    speed: "80 Mbps",
-    price: "৳1,250",
-    billingNote: "/ month",
-    description: "Built for multi-device homes, 4K OTT, creator uploads, and low-ping competitive play.",
-    highlights: [
-      "1st month 20% discount on advance pay",
-      "Priority routing & IPv6 ready",
-      "Free Wi-Fi router configuration",
-    ],
-    ctaLabel: "Get Started",
-    ctaHref: "#contact",
-    featured: true,
-  },
-  {
-    id: "annual-bundle",
-    badge: "Save Up to 2 Months",
-    name: "Annual Value Pack",
-    speed: "100 Mbps",
-    price: "৳14,500",
-    billingNote: "/ year",
-    description: "Lock in your rate for 12 months with bundled savings and dedicated priority escalation.",
-    highlights: [
-      "Equivalent to ~৳1,208/month",
-      "Free shifting once within coverage",
-      "Complimentary quarterly line check",
-    ],
-    ctaLabel: "Book Annual Deal",
-    ctaHref: "#contact",
-  },
-];
-
-const AVATARS = [
-  { src: "/img/user-1.png", alt: "Customer portrait" },
-  { src: "/img/user-2.png", alt: "Customer portrait" },
-  { src: "/img/user-3.png", alt: "Customer portrait" },
-];
-
 function HeroSection({ title, description }: { title: string; description: string }) {
   return (
     <div className={styles.hero}>
@@ -142,25 +70,13 @@ function HeroSection({ title, description }: { title: string; description: strin
 }
 
 export default function OffersSection({
-  offers = OFFERS,
   features = OFFER_FEATURES,
   mainImage = "/img/about-long.png",
   mainImageAlt = "Woman using a laptop and VR headset in a modern pod chair",
-  insetImage = "/img/about-wide.jpg",
-  insetImageAlt = "Woman relaxing on a sofa with a phone",
-  avatars = AVATARS,
-  years = 7,
-  extraUsers = 65,
 }: {
-  offers?: OfferPlan[];
   features?: Feature[];
   mainImage?: string;
   mainImageAlt?: string;
-  insetImage?: string;
-  insetImageAlt?: string;
-  avatars?: { src: string; alt: string }[];
-  years?: number;
-  extraUsers?: number;
 }) {
   return (
     <section className={styles.section}>
@@ -169,70 +85,6 @@ export default function OffersSection({
         description="Save more on BTRC-licensed fiber broadband across Dhaka with seasonal discounts, free installation, and annual bundle perks."
       />
 
-      {/* Offers Grid */}
-      <div className={styles.offersWrapper}>
-        <div className={styles.offersHeader}>
-          <p className={styles.eyebrow}>
-            <span aria-hidden="true" className={styles.badge} />
-            Limited-Time Packages
-          </p>
-          <h2 className={styles.sectionHeading}>
-            Choose a{" "}
-            <span className={styles.accent}>
-              Plan
-              <svg
-                viewBox="0 0 200 8"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className={styles.underline}
-              >
-                <path
-                  fill="currentColor"
-                  d="M0 4.6C0 3 6 2.2 12 1.8 45 .4 90 0 125 0c25 0 55 .6 75 2.2 0 .4-1 .7-2 .8-33 .4-63 1-90 1.7C70 6 40 7.4 12 8 5 8 0 6.8 0 4.6Z"
-                />
-              </svg>
-            </span>{" "}
-            That Fits Your Connection
-          </h2>
-        </div>
-
-        <div className={styles.offersGrid}>
-          {offers.map((offer) => (
-            <article
-              key={offer.id}
-              className={`${styles.offerCard} ${offer.featured ? styles.offerFeatured : ""}`}
-            >
-              <div className={styles.offerTop}>
-                {offer.badge && <span className={styles.offerBadge}>{offer.badge}</span>}
-                <h3 className={styles.offerName}>{offer.name}</h3>
-                <p className={styles.offerSpeed}>{offer.speed}</p>
-              </div>
-
-              <div className={styles.priceRow}>
-                <span className={styles.price}>{offer.price}</span>
-                <span className={styles.billingNote}>{offer.billingNote}</span>
-              </div>
-
-              <p className={styles.offerDescription}>{offer.description}</p>
-
-              <ul className={styles.offerHighlights}>
-                {offer.highlights.map((item) => (
-                  <li key={item} className={styles.offerHighlightItem}>
-                    <span aria-hidden="true" className={styles.checkDot} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              <a href={offer.ctaHref} className={styles.offerCta}>
-                {offer.ctaLabel}
-              </a>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      {/* Matching Split-Composition Promo Block */}
       <div className={styles.container}>
         <div className={styles.media}>
           <div className={styles.accentBox} />
@@ -246,21 +98,6 @@ export default function OffersSection({
               className={styles.cover}
               priority
             />
-          </div>
-
-          <div className={styles.inset}>
-            <Image
-              src={insetImage}
-              alt={insetImageAlt}
-              fill
-              sizes="(min-width: 56rem) 14rem, 45vw"
-              className={styles.cover}
-            />
-          </div>
-
-          <div className={styles.experienceCard}>
-            <span className={styles.expNumber}>{years}+</span>
-            <span className={styles.expText}>Years of Trusted Network Excellence</span>
           </div>
         </div>
 
@@ -304,18 +141,6 @@ export default function OffersSection({
               </li>
             ))}
           </ul>
-
-          <div className={styles.social}>
-            <span className={styles.pill}>Over 1 K + Happy Users</span>
-            <div className={styles.avatars}>
-              {avatars.map((a, i) => (
-                <span key={a.src} className={styles.avatar} style={{ zIndex: avatars.length - i }}>
-                  <Image src={a.src} alt={a.alt} fill sizes="40px" className={styles.cover} />
-                </span>
-              ))}
-              <span className={`${styles.avatar} ${styles.more}`}>+{extraUsers}</span>
-            </div>
-          </div>
         </div>
       </div>
     </section>
